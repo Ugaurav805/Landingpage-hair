@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Scalebound Media | Growth Systems for Hair Transplant Clinics</title>
+<meta name="description" content="India's #1 growth partner for hair transplant clinics. Qualified consultations, predictable patient flow, full revenue systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET ─── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+/* ─── DESIGN TOKENS ─── */
+:root {
+  /* Backgrounds — clearly distinct steps */
+  --page:   #0d0d14;
+  --card:   #16161f;
+  --card2:  #1c1c28;
+  --inset:  #222232;
+
+  /* Borders */
+  --line:   rgba(255,255,255,0.10);
+  --line-g: rgba(212,168,68,0.30);
+
+  /* Text — high contrast stack */
+  --white:  #ffffff;
+  --grey1:  #e4e2ee;   /* headings, primary labels */
+  --grey2:  #b8b6c8;   /* body copy */
+  --grey3:  #7e7c94;   /* captions, meta */
+  --grey4:  #4a4860;   /* dividers, disabled */
+
+  /* Accent — gold used sparingly */
+  --gold:   #d4a844;
+  --gold-l: #f0c96a;
+
+  /* Status */
+  --green:  #34d068;
+  --red:    #f87171;
+  --blue:   #6ea8fe;
+
+  /* Radii & spacing */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+}
+
+/* ─── BASE ─── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--page);
+  color: var(--grey1);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── TYPOGRAPHY ─── */
+h1 {
+  font-size: clamp(32px, 5.5vw, 64px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1px;
+  color: var(--white);
+}
+h2 {
+  font-size: clamp(26px, 3.8vw, 46px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  color: var(--white);
+}
+h3 {
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--white);
+}
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grey2);
+}
+p {
+  font-size: clamp(14px, 1.5vw, 16px);
+  color: var(--grey2);
+  line-height: 1.75;
+}
+strong { color: var(--white); font-weight: 700; }
+.gold-text { color: var(--gold); }
+.green-text { color: var(--green); }
+.red-text { color: var(--red); }
+
+/* ─── LAYOUT ─── */
+.wrap { max-width: 1200px; margin: auto; padding: 0 clamp(20px,5vw,60px); }
+section { padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px); }
+
+/* ─── LABEL CHIP ─── */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.label::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--gold);
+  color: #000;
+  box-shadow: 0 4px 20px rgba(212,168,68,0.22);
+}
+.btn-primary:hover {
+  background: var(--gold-l);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(212,168,68,0.35);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--grey2);
+}
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.25);
+  color: var(--white);
+}
+.btn-green {
+  background: #16a34a;
+  color: #fff;
+  gap: 9px;
+}
+.btn-green:hover { background: #22c55e; }
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 990;
+  padding: 0 clamp(20px,5vw,60px);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,13,20,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+.logo span { color: var(--gold); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-wa {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.nav-wa:hover { background: #22c55e; }
+.nav-wa svg { width: 15px; height: 15px; flex-shrink: 0; }
+.nav-cta {
+  padding: 9px 20px;
+  background: var(--gold);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.nav-cta:hover { background: var(--gold-l); }
+.nav-wa-mobile { display: none; }
+
+/* ─── STICKY WA ─── */
+.wa-sticky {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 50px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(34,197,94,0.40);
+  animation: wa-pulse 3s ease infinite;
+  transition: 0.25s;
+}
+.wa-sticky svg { width: 20px; height: 20px; flex-shrink: 0; }
+.wa-sticky:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(34,197,94,0.5);
+}
+@keyframes wa-pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(34,197,94,0.40); }
+  50%       { box-shadow: 0 6px 36px rgba(34,197,94,0.65); }
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  padding-top: 100px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(212,168,68,0.10), transparent),
+    radial-gradient(ellipse 50% 60% at 95% 50%,  rgba(255,255,255,0.02), transparent);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 5vw, 70px);
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+  padding: 0 clamp(20px,5vw,60px);
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgba(212,168,68,0.10);
+  border: 1px solid rgba(212,168,68,0.28);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.6px;
+  margin-bottom: 22px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: blink 1.8s ease infinite;
+}
+@keyframes blink { 50% { opacity: 0.15; } }
+.hero h1 { margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-desc {
+  font-size: clamp(15px,1.6vw,17px);
+  color: var(--grey2);
+  line-height: 1.75;
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: clamp(20px,4vw,40px);
+  margin-top: clamp(32px,4vw,48px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.hs-num {
+  font-size: clamp(22px,3vw,30px);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+}
+.hs-num span { color: var(--gold); }
+.hs-lbl {
+  font-size: 12px;
+  color: var(--grey3);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ─── HERO CARD ─── */
+.hero-card {
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.hc-header {
+  padding: 14px 18px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hc-header-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--grey3);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+}
+.live-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: blink 1.4s infinite;
+}
+.ba-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.ba-col {
+  padding: 20px 18px;
+}
+.ba-col:first-child {
+  background: rgba(248,113,113,0.04);
+  border-right: 1px solid var(--line);
+}
+.ba-col:last-child {
+  background: rgba(52,208,104,0.04);
+}
+.ba-col-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.ba-col:first-child .ba-col-label { color: var(--red); }
+.ba-col:last-child  .ba-col-label { color: var(--green); }
+.ba-metric { margin-bottom: 12px; }
+.ba-val {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+.ba-val.down { color: var(--red); }
+.ba-val.up   { color: var(--green); }
+.ba-key {
+  font-size: 11px;
+  color: var(--grey3);
+  margin-top: 3px;
+}
+.mini-bar { margin-top: 12px; }
+.mini-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--grey3);
+  margin-bottom: 4px;
+}
+.mini-bar-track {
+  height: 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mini-bar-fill { height: 100%; border-radius: 3px; }
+.fill-red   { background: rgba(248,113,113,0.55); }
+.fill-green { background: rgba(52,208,104,0.65); }
+.hc-footer {
+  padding: 14px 18px;
+  background: var(--card2);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hc-revenue {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--green);
+}
+.hc-revenue-label {
+  font-size: 10px;
+  color: var(--grey3);
+  margin-top: 2px;
+}
+.hc-change {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--green);
+  background: rgba(52,208,104,0.12);
+  border: 1px solid rgba(52,208,104,0.20);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* ─── CREDIBILITY BAR ─── */
+.cred-bar {
+  padding: 20px clamp(20px,5vw,60px);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cred-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cred-prefix {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--grey3);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+.city-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey2);
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.city-pill:hover { border-color: var(--line-g); color: var(--white); }
+.city-sep { color: var(--grey4); font-size: 16px; }
+
+/* ─── FORM SECTION ─── */
+.form-section {
+  padding: 80px clamp(20px,5vw,60px);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.form-intro { text-align: center; margin-bottom: 40px; }
+.form-intro h2 { margin-bottom: 10px; }
+.form-intro p { max-width: 460px; margin: auto; }
+.form-box {
+  max-width: 780px;
+  margin: auto;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+}
+.fb-header {
+  padding: 24px 32px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fb-header h3 { font-size: 16px; margin-bottom: 2px; }
+.fb-header p { font-size: 13px; color: var(--grey3); margin: 0; }
+.step-dots { display: flex; gap: 6px; }
+.sdot {
+  width: 28px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--inset);
+  transition: 0.4s;
+}
+.sdot.active { background: var(--gold); }
+.sdot.done   { background: rgba(212,168,68,0.40); }
+.prog-bar { height: 2px; background: var(--inset); }
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-l));
+  transition: width 0.55s ease;
+  width: 25%;
+}
+.fb-body { padding: 28px 32px 32px; }
+.f-step { display: none; animation: step-in 0.32s ease; }
+.f-step.active { display: block; }
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.f-step-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.f-step-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+.f-step-sub {
+  font-size: 13px;
+  color: var(--grey3);
+  margin-bottom: 24px;
+}
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.f-group { margin-bottom: 16px; }
+.f-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--grey2);
+  margin-bottom: 7px;
+  letter-spacing: 0.2px;
+}
+.f-input {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--inset);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.22s;
+  outline: none;
+}
+.f-input::placeholder { color: var(--grey4); font-weight: 400; }
+.f-input:focus {
+  border-color: var(--gold);
+  background: rgba(212,168,68,0.06);
+  box-shadow: 0 0 0 3px rgba(212,168,68,0.10);
+}
+.f-input.err  { border-color: var(--red); box-shadow: 0 0 0 3px rgba(248,113,113,0.12); }
+.f-input.good { border-color: rgba(52,208,104,0.50); }
+textarea.f-input { min-height: 88px; resize: none; line-height: 1.6; }
+select.f-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4a844' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+select.f-input option { background: #1c1c28; color: #fff; }
+.chip-grid { display: grid; gap: 8px; margin-bottom: 16px; }
+.chip-grid.c2 { grid-template-columns: 1fr 1fr; }
+.chip-grid.c4 { grid-template-columns: repeat(4,1fr); }
+.chip {
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grey2);
+  transition: 0.20s;
+  user-select: none;
+}
+.chip:hover { border-color: rgba(212,168,68,0.40); color: var(--white); }
+.chip.sel {
+  border-color: var(--gold);
+  background: rgba(212,168,68,0.10);
+  color: var(--gold);
+}
+.f-label-block {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--grey2);
+  display: block;
+  margin-bottom: 8px;
+}
+.f-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #000;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: 0.22s;
+  box-shadow: 0 4px 18px rgba(212,168,68,0.22);
+}
+.f-btn:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(212,168,68,0.32); }
+.f-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.f-note { text-align: center; font-size: 12px; color: var(--grey3); margin-top: 12px; }
+.f-back {
+  background: none;
+  border: none;
+  color: var(--grey3);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin-bottom: 18px;
+  transition: 0.2s;
+}
+.f-back:hover { color: var(--white); }
+.auto-hint {
+  font-size: 11px;
+  color: var(--grey3);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.auto-hint svg { width: 10px; height: 10px; color: var(--gold); flex-shrink: 0; }
+/* Success */
+.f-success { display: none; padding: 48px 32px; text-align: center; }
+.f-success-icon { font-size: 52px; margin-bottom: 16px; }
+.f-success h3 { font-size: 24px; color: var(--white); margin-bottom: 10px; }
+.f-success p { font-size: 15px; max-width: 380px; margin: 0 auto 24px; }
+.f-success-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: rgba(52,208,104,0.07);
+  border: 1px solid rgba(52,208,104,0.18);
+  font-size: 14px;
+  color: var(--grey1);
+}
+
+/* ─── PROBLEM / SOLUTION ─── */
+.ps-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--page);
+}
+.ps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px,5vw,64px);
+  max-width: 1200px;
+  margin: auto;
+}
+.ps-list { list-style: none; margin-top: 24px; }
+.ps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--grey2);
+  line-height: 1.55;
+}
+.ps-list li:last-child { border-bottom: none; }
+.ps-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin-top: 1px;
+}
+.ic-r { background: rgba(248,113,113,0.10); }
+.ic-g { background: rgba(52,208,104,0.10); }
+.ps-lbl {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin-bottom: 14px;
+}
+.lbl-r { background: rgba(248,113,113,0.10); color: var(--red); }
+.lbl-g { background: rgba(52,208,104,0.10); color: var(--green); }
+
+/* ─── RESULTS SECTION ─── */
+.results-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.results-header {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.results-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.window-card {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.window-bar {
+  padding: 11px 16px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wb-dot { width: 9px; height: 9px; border-radius: 50%; }
+.window-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--grey3);
+  letter-spacing: 0.5px;
+  margin-left: 8px;
+}
+.funnel-row {
+  display: flex;
+  border-top: 1px solid var(--line);
+}
+.f-stat {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.f-stat:last-child { border-right: none; }
+.f-stat-n { font-size: 18px; font-weight: 800; color: var(--white); }
+.f-stat-l { font-size: 10px; color: var(--grey3); margin-top: 2px; }
+
+/* WhatsApp mock */
+.wa-chat { padding: 14px 14px; }
+.wa-sender { font-size: 11px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+.wa-bubble {
+  max-width: 86%;
+  margin-bottom: 6px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--grey1);
+}
+.wa-in  { background: var(--card2); border-radius: 10px 10px 10px 3px; }
+.wa-out { background: rgba(212,168,68,0.12); border: 1px solid rgba(212,168,68,0.15); border-radius: 10px 10px 3px 10px; margin-left: auto; }
+.wa-time { font-size: 10px; color: var(--grey3); margin-bottom: 6px; }
+.wa-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(52,208,104,0.08);
+  border: 1px solid rgba(52,208,104,0.15);
+  padding: 4px 10px;
+  border-radius: 16px;
+  margin: 4px 0 8px;
+}
+
+/* Funnel bars */
+.bar-section { padding: 16px 16px; }
+.bar-row { margin-bottom: 12px; }
+.bar-meta { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.bar-label { font-size: 12px; color: var(--grey2); font-weight: 500; }
+.bar-val   { font-size: 12px; color: var(--white); font-weight: 700; }
+.bar-track { height: 6px; background: var(--inset); border-radius: 3px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 3px; }
+.revenue-box {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: rgba(52,208,104,0.07);
+  border: 1px solid rgba(52,208,104,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rev-num   { font-size: 22px; font-weight: 800; color: var(--green); }
+.rev-label { font-size: 11px; color: var(--grey3); }
+.rev-badge { font-size: 12px; font-weight: 700; color: var(--green); background: rgba(52,208,104,0.12); padding: 6px 11px; border-radius: 6px; }
+
+/* ─── SERVICES ─── */
+.svc-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--page);
+}
+.svc-grid {
+  max-width: 1200px;
+  margin: 36px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+}
+.svc-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: 0.25s;
+}
+.svc-card:hover { border-color: var(--line-g); transform: translateY(-4px); }
+.svc-card:hover .svc-line { background: var(--gold); width: 32px; }
+.svc-line { width: 20px; height: 3px; border-radius: 2px; background: var(--line); margin-bottom: 18px; transition: 0.3s; }
+.svc-card h3 { font-size: 15px; margin-bottom: 8px; }
+.svc-card p  { font-size: 13px; color: var(--grey2); }
+
+/* ─── COMPARISON ─── */
+.cmp-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cmp-table-wrap { max-width: 1200px; margin: 36px auto 0; overflow-x: auto; }
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  min-width: 580px;
+}
+table.cmp th {
+  padding: 15px 20px;
+  background: var(--card2);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--grey2);
+  text-align: left;
+  letter-spacing: 0.3px;
+}
+table.cmp th.hl { color: var(--gold); background: rgba(212,168,68,0.07); }
+table.cmp td {
+  padding: 13px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+  color: var(--grey2);
+  background: var(--page);
+}
+table.cmp td.hl { background: rgba(212,168,68,0.04); color: var(--grey1); }
+table.cmp tr:last-child td { border-bottom: none; }
+table.cmp tr:hover td { background: rgba(255,255,255,0.02); }
+.t-yes { color: var(--green); font-weight: 700; font-size: 16px; }
+.t-no  { color: var(--red);   font-size: 16px; }
+
+/* ─── PROCESS ─── */
+.process-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--page);
+}
+.process-steps {
+  max-width: 780px;
+  margin: 36px auto 0;
+}
+.p-step {
+  display: flex;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  transition: 0.22s;
+}
+.p-step:hover { border-color: var(--line-g); transform: translateX(6px); }
+.p-num {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(212,168,68,0.12);
+  border: 1px solid rgba(212,168,68,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.p-step h3 { font-size: 15px; margin-bottom: 4px; }
+.p-step p  { font-size: 13px; }
+
+/* ─── REVIEWS ─── */
+.reviews-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.rev-grid {
+  max-width: 1200px;
+  margin: 36px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+}
+.rev-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--page);
+  border: 1px solid var(--line);
+  transition: 0.25s;
+}
+.rev-card:hover { border-color: var(--line-g); transform: translateY(-4px); }
+.rev-stars { color: var(--gold); font-size: 13px; margin-bottom: 12px; }
+.rev-quote {
+  font-size: 14px;
+  color: var(--grey2);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.rev-name { font-size: 14px; font-weight: 700; color: var(--white); }
+.rev-role { font-size: 12px; color: var(--grey3); margin-top: 2px; }
+.rev-result {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: rgba(52,208,104,0.07);
+  border: 1px solid rgba(52,208,104,0.13);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  display: inline-block;
+}
+
+/* ─── FAQ ─── */
+.faq-section {
+  padding: clamp(60px,8vw,100px) clamp(20px,5vw,60px);
+  background: var(--page);
+}
+.faq-inner {
+  max-width: 740px;
+  margin: 36px auto 0;
+}
+.faq-item {
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.faq-q {
+  padding: 17px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--grey1);
+  transition: 0.2s;
+  user-select: none;
+}
+.faq-q:hover { color: var(--white); }
+.faq-arr { color: var(--grey3); font-size: 11px; transition: 0.3s; }
+.faq-item.open .faq-arr { transform: rotate(180deg); color: var(--gold); }
+.faq-a { max-height: 0; overflow: hidden; transition: 0.4s ease; }
+.faq-item.open .faq-a { max-height: 180px; }
+.faq-a-inner {
+  padding: 0 20px 18px;
+  font-size: 14px;
+  color: var(--grey2);
+  line-height: 1.7;
+}
+
+/* ─── FINAL CTA ─── */
+.cta-section {
+  padding: 100px clamp(20px,5vw,60px);
+  text-align: center;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.cta-section h2 { max-width: 580px; margin: 14px auto 16px; }
+.cta-section p  { max-width: 440px; margin: 0 auto 32px; }
+.cta-section .sub { font-size: 12px; color: var(--grey3); margin-top: 14px; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 28px clamp(20px,5vw,60px);
+  background: var(--page);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+footer p { font-size: 13px; color: var(--grey3); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal       { opacity:0; transform:translateY(28px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left  { opacity:0; transform:translateX(-28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right { opacity:0; transform:translateX(28px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.on, .reveal-left.on, .reveal-right.on { opacity:1; transform:none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .hero-grid    { grid-template-columns: 1fr; }
+  .ps-grid      { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: 1fr; }
+  .svc-grid     { grid-template-columns: repeat(2,1fr); }
+  .rev-grid     { grid-template-columns: repeat(2,1fr); }
+  .hero-card    { max-width: 560px; }
+}
+@media (max-width: 720px) {
+  section { padding: 56px 20px; }
+  .form-section { padding: 56px 20px; }
+  .svc-grid  { grid-template-columns: 1fr; }
+  .rev-grid  { grid-template-columns: 1fr; }
+  .f-row     { grid-template-columns: 1fr; }
+  .chip-grid.c4 { grid-template-columns: repeat(2,1fr); }
+  .fb-header { padding: 18px 20px; }
+  .fb-body   { padding: 20px; }
+  .f-success { padding: 36px 20px; }
+  .nav-wa    { display: none; }
+  .nav-wa-mobile { display: flex; }
+  .wa-sticky span { display: none; }
+  .wa-sticky { padding: 14px; }
+  .hero-grid { padding: 0 20px; }
+  .ba-val    { font-size: 18px; }
+  .results-header { flex-direction: column; align-items: flex-start; }
+  footer { justify-content: center; text-align: center; }
+  .cred-inner { gap: 6px; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 30px; }
+  h2 { font-size: 24px; }
+  .chip-grid.c2 { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 16px; }
+  table.cmp th, table.cmp td { padding: 11px 12px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── STICKY WHATSAPP ── -->
+<a href="https://wa.me/918477918135?text=Hi%2C+I+want+to+know+more+about+Scalebound+Media" target="_blank" class="wa-sticky">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Chat on WhatsApp</span>
+</a>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="logo">SCALEBOUND <span>MEDIA</span></div>
+  <div class="nav-actions">
+    <a href="https://wa.me/918477918135" target="_blank" class="nav-wa">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#apply" class="nav-cta">Book Strategy Call</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid">
+
+    <div class="reveal-left">
+      <div class="hero-eyebrow">
+        <div class="live-dot"></div>
+        India's #1 Hair Transplant Growth Partner
+      </div>
+      <h1>Stop Losing Patients<br>to <em>Slow Follow-up</em><br>& Weak Funnels.</h1>
+      <p class="hero-desc">We build complete patient acquisition systems for hair transplant clinics — from first ad click to confirmed surgery. No guesswork, no wasted budget.</p>
+      <div class="hero-btns">
+        <a href="#apply" class="btn btn-primary">Apply for Strategy Call →</a>
+        <a href="#how" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hs-num"><span>₹</span>1Cr+</div>
+          <div class="hs-lbl">Ad Spend Managed</div>
+        </div>
+        <div>
+          <div class="hs-num">50<span>+</span></div>
+          <div class="hs-lbl">Clinics Scaled</div>
+        </div>
+        <div>
+          <div class="hs-num">4<span>+ Yrs</span></div>
+          <div class="hs-lbl">Industry Focus</div>
+        </div>
+        <div>
+          <div class="hs-num">3<span>x</span></div>
+          <div class="hs-lbl">Avg Consultation Lift</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEFORE / AFTER CARD -->
+    <div class="reveal-right">
+      <div class="hero-card">
+        <div class="hc-header">
+          <span class="hc-header-lbl">Clinic Performance — Before vs After</span>
+          <div class="live-badge"><div class="live-badge-dot"></div> Live Data</div>
+        </div>
+        <div class="ba-cols">
+          <div class="ba-col">
+            <div class="ba-col-label">Before Scalebound</div>
+            <div class="ba-metric">
+              <div class="ba-val down">8</div>
+              <div class="ba-key">Surgeries / month</div>
+            </div>
+            <div class="ba-metric">
+              <div class="ba-val down">₹4.8L</div>
+              <div class="ba-key">Monthly Revenue</div>
+            </div>
+            <div class="ba-metric">
+              <div class="ba-val down">22%</div>
+              <div class="ba-key">Show Rate</div>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-top"><span>Lead → Surgery</span><span>11%</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill fill-red" style="width:11%"></div></div>
+            </div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label">After Scalebound</div>
+            <div class="ba-metric">
+              <div class="ba-val up">31</div>
+              <div class="ba-key">Surgeries / month</div>
+            </div>
+            <div class="ba-metric">
+              <div class="ba-val up">₹18.6L</div>
+              <div class="ba-key">Monthly Revenue</div>
+            </div>
+            <div class="ba-metric">
+              <div class="ba-val up">67%</div>
+              <div class="ba-key">Show Rate</div>
+            </div>
+            <div class="mini-bar">
+              <div class="mini-bar-top"><span>Lead → Surgery</span><span>39%</span></div>
+              <div class="mini-bar-track"><div class="mini-bar-fill fill-green" style="width:39%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="hc-footer">
+          <div>
+            <div class="hc-revenue">+₹13.8L / month</div>
+            <div class="hc-revenue-label">Net Revenue Added — Dr. Arora, Mumbai</div>
+          </div>
+          <div class="hc-change">+288% ↑</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CREDIBILITY BAR ── -->
+<div class="cred-bar reveal">
+  <div class="cred-inner">
+    <span class="cred-prefix">Clinics scaled across</span>
+    <div class="city-pill">📍 Mumbai</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Delhi</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Bangalore</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Hyderabad</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Pune</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Chennai</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Ahmedabad</div>
+    <span class="city-sep">·</span>
+    <div class="city-pill">📍 Kolkata</div>
+  </div>
+</div>
+
+<!-- ── FORM ── -->
+<section class="form-section" id="apply">
+  <div class="form-intro reveal">
+    <div class="label">Application · 2 Minutes</div>
+    <h2>Apply to Work With Us</h2>
+    <p>We take on a limited number of new clinics each quarter. Tell us about your clinic — we'll reach out within 24 hours.</p>
+  </div>
+
+  <div class="form-box reveal">
+    <div class="fb-header">
+      <div>
+        <h3>Strategy Call Application</h3>
+        <p>Serious clinics only · Free · No commitment</p>
+      </div>
+      <div class="step-dots">
+        <div class="sdot active" id="sd1"></div>
+        <div class="sdot" id="sd2"></div>
+        <div class="sdot" id="sd3"></div>
+        <div class="sdot" id="sd4"></div>
+      </div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+
+    <div class="fb-body">
+
+      <!-- STEP 1 -->
+      <div class="f-step active" id="fs1">
+        <div class="f-step-num">Step 1 of 4</div>
+        <div class="f-step-title">Tell us about your clinic</div>
+        <div class="f-step-sub">We'll research your local market before the call.</div>
+        <div class="f-group">
+          <label class="f-label">Clinic / Studio Name *</label>
+          <input type="text" class="f-input" id="f_studio" placeholder="e.g. HairRevive Clinic" autocomplete="off">
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label class="f-label">City / Location *</label>
+            <input type="text" class="f-input" id="f_city" placeholder="e.g. Mumbai" autocomplete="off">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Your Name *</label>
+            <input type="text" class="f-input" id="f_name" placeholder="Dr. / Owner name" autocomplete="off">
+          </div>
+        </div>
+        <div class="auto-hint" id="autoHint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Form continues automatically when all fields are filled
+        </div>
+        <button class="f-btn" onclick="goStep(2)">Continue →</button>
+        <p class="f-note">🔒 Private & confidential — no spam, ever.</p>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="f-step" id="fs2">
+        <button class="f-back" onclick="goStep(1)">← Back</button>
+        <div class="f-step-num">Step 2 of 4</div>
+        <div class="f-step-title">Quick clinic snapshot</div>
+        <div class="f-step-sub">Helps us understand where you currently are.</div>
+        <label class="f-label-block">What type of clinic do you run?</label>
+        <div class="chip-grid c2" style="margin-bottom:18px;">
+          <div class="chip" onclick="pick(this,'ctype','Hair Transplant Only')">💈 Hair Transplant Only</div>
+          <div class="chip" onclick="pick(this,'ctype','Cosmetic + Hair')">✨ Cosmetic + Hair</div>
+          <div class="chip" onclick="pick(this,'ctype','Multi-Speciality')">🏥 Multi-Speciality</div>
+          <div class="chip" onclick="pick(this,'ctype','Just Starting')">🚀 Just Starting Out</div>
+        </div>
+        <label class="f-label-block">Monthly patient inquiries right now?</label>
+        <div class="chip-grid c4">
+          <div class="chip" onclick="pick(this,'inq','0–20')">0–20</div>
+          <div class="chip" onclick="pick(this,'inq','20–50')">20–50</div>
+          <div class="chip" onclick="pick(this,'inq','50–100')">50–100</div>
+          <div class="chip" onclick="pick(this,'inq','100+')">100+</div>
+        </div>
+        <button class="f-btn" onclick="goStep(3)">Continue →</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="f-step" id="fs3">
+        <button class="f-back" onclick="goStep(2)">← Back</button>
+        <div class="f-step-num">Step 3 of 4</div>
+        <div class="f-step-title">Budget & current situation</div>
+        <div class="f-step-sub">Be honest — this shapes your custom growth plan.</div>
+        <label class="f-label-block">Monthly marketing / ad spend?</label>
+        <div class="chip-grid c4" style="margin-bottom:18px;">
+          <div class="chip" onclick="pick(this,'budget','₹0–30k')">₹0–30k</div>
+          <div class="chip" onclick="pick(this,'budget','₹30–75k')">₹30–75k</div>
+          <div class="chip" onclick="pick(this,'budget','₹75k–2L')">₹75k–2L</div>
+          <div class="chip" onclick="pick(this,'budget','₹2L+')">₹2L+</div>
+        </div>
+        <label class="f-label-block">Currently running Meta / Google ads?</label>
+        <div class="chip-grid c2" style="margin-bottom:18px;">
+          <div class="chip" onclick="pick(this,'ads','Yes, running')">✅ Yes, running</div>
+          <div class="chip" onclick="pick(this,'ads','No ads yet')">❌ Not yet</div>
+          <div class="chip" onclick="pick(this,'ads','Tried & paused')">⏸️ Tried, paused</div>
+          <div class="chip" onclick="pick(this,'ads','Organic only')">🌱 Organic only</div>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Biggest challenge right now?</label>
+          <textarea class="f-input" id="f_chal" placeholder="e.g. We get inquiries but they ghost us after the first WhatsApp message…"></textarea>
+        </div>
+        <button class="f-btn" onclick="goStep(4)">Almost Done →</button>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="f-step" id="fs4">
+        <button class="f-back" onclick="goStep(3)">← Back</button>
+        <div class="f-step-num">Step 4 of 4</div>
+        <div class="f-step-title">Where should we reach you?</div>
+        <div class="f-step-sub">We'll confirm your strategy call within 24 hours.</div>
+        <div class="f-row">
+          <div class="f-group">
+            <label class="f-label">WhatsApp Number *</label>
+            <input type="tel" class="f-input" id="f_phone" placeholder="+91 98765 43210">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Email Address *</label>
+            <input type="email" class="f-input" id="f_email" placeholder="you@clinic.com">
+          </div>
+        </div>
+        <label class="f-label-block">Are you the marketing decision maker?</label>
+        <div class="chip-grid c2" style="margin-bottom:18px;">
+          <div class="chip" onclick="pick(this,'dm','Yes')">✅ Yes, I decide</div>
+          <div class="chip" onclick="pick(this,'dm','I consult someone')">🤝 I consult someone</div>
+        </div>
+        <label class="f-label-block">How soon are you looking to start?</label>
+        <div class="chip-grid c4">
+          <div class="chip" onclick="pick(this,'tl','ASAP')">ASAP</div>
+          <div class="chip" onclick="pick(this,'tl','This Month')">This Month</div>
+          <div class="chip" onclick="pick(this,'tl','Next Month')">Next Month</div>
+          <div class="chip" onclick="pick(this,'tl','Exploring')">Exploring</div>
+        </div>
+        <button class="f-btn" id="sbtn" onclick="submitForm()">
+          <span id="sbtn-txt">🚀 Submit Application & Request Call</span>
+        </button>
+        <p class="f-note">🔒 100% private · No spam · Typically reply same day</p>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="f-success" id="f-success">
+        <div class="f-success-icon">🎉</div>
+        <h3>Application Received!</h3>
+        <p>Thank you <strong id="sname" class="gold-text"></strong> — we'll review your clinic and reach out via WhatsApp within <strong>24 hours</strong> to confirm your strategy call slot.</p>
+        <div class="f-success-note">
+          📲 Save our number so you don't miss our call!
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM / SOLUTION ── -->
+<section class="ps-section" id="how">
+  <div class="ps-grid">
+    <div class="reveal-left">
+      <span class="ps-lbl lbl-r">The Problem</span>
+      <h2>Why Clinics Stay Stuck<br>Despite Running Ads</h2>
+      <ul class="ps-list">
+        <li><div class="ps-icon ic-r">😤</div><div>Inquiries that never show up for the consultation</div></li>
+        <li><div class="ps-icon ic-r">💸</div><div>Ad budget burned on price-shoppers and tyre-kickers</div></li>
+        <li><div class="ps-icon ic-r">📵</div><div>Patients ghost after the first WhatsApp message</div></li>
+        <li><div class="ps-icon ic-r">🔄</div><div>No follow-up system — warm leads go cold and die</div></li>
+        <li><div class="ps-icon ic-r">🎯</div><div>Generic creatives with zero medical authority or trust</div></li>
+        <li><div class="ps-icon ic-r">📊</div><div>No idea which ads actually produce surgeries</div></li>
+      </ul>
+    </div>
+    <div class="reveal-right">
+      <span class="ps-lbl lbl-g">The Scalebound Fix</span>
+      <h2>What We Build<br>to Fix All of It</h2>
+      <ul class="ps-list">
+        <li><div class="ps-icon ic-g">🎯</div><div>Surgery-intent campaigns targeting patients ready to book</div></li>
+        <li><div class="ps-icon ic-g">🤖</div><div>WhatsApp automation responds in under 60 seconds, 24/7</div></li>
+        <li><div class="ps-icon ic-g">📋</div><div>Pre-qualifying funnels that filter junk before they reach you</div></li>
+        <li><div class="ps-icon ic-g">🔁</div><div>Multi-step follow-up that turns cold leads warm over 30 days</div></li>
+        <li><div class="ps-icon ic-g">👨‍⚕️</div><div>Doctor-authority creatives that build trust in the first 3 seconds</div></li>
+        <li><div class="ps-icon ic-g">📈</div><div>Full revenue tracking — ad click → consultation → confirmed surgery</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── RESULTS ── -->
+<section class="results-section">
+  <div class="results-header reveal">
+    <div>
+      <div class="label">Real Systems · Real Results</div>
+      <h2>What Success Looks Like</h2>
+    </div>
+    <p style="max-width:320px;">A packed waiting room powered by automation — not by chasing leads manually.</p>
+  </div>
+
+  <div class="results-grid">
+
+    <!-- WAITING ROOM -->
+    <div class="window-card reveal-left">
+      <div class="window-bar">
+        <div class="wb-dot" style="background:#f87171;"></div>
+        <div class="wb-dot" style="background:#fbbf24; margin-left:4px;"></div>
+        <div class="wb-dot" style="background:#34d068; margin-left:4px;"></div>
+        <span class="window-title">CLINIC FLOOR · PATIENT QUEUE</span>
+        <div style="margin-left:auto; font-size:10px; font-weight:700; color:var(--green); display:flex; align-items:center; gap:4px;">
+          <div class="live-badge-dot"></div> Live
+        </div>
+      </div>
+
+      <svg viewBox="0 0 520 255" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#0d0d14;">
+        <!-- Floor -->
+        <rect x="0" y="206" width="520" height="49" fill="#16161f"/>
+        <rect x="0" y="205" width="520" height="1.5" fill="rgba(212,168,68,0.12)"/>
+        <!-- Ceiling light strip -->
+        <rect x="90" y="0" width="340" height="3" rx="2" fill="rgba(212,168,68,0.08)"/>
+        <ellipse cx="260" cy="22" rx="150" ry="28" fill="rgba(255,255,200,0.012)"/>
+        <!-- Clinic sign -->
+        <rect x="180" y="20" width="160" height="26" rx="5" fill="rgba(212,168,68,0.07)" stroke="rgba(212,168,68,0.18)" stroke-width="1"/>
+        <text x="260" y="38" font-family="Inter,sans-serif" font-size="10" fill="rgba(212,168,68,0.85)" text-anchor="middle" font-weight="700">HAIRCRAFT CLINIC</text>
+        <!-- Now serving screen -->
+        <rect x="368" y="48" width="124" height="46" rx="7" fill="#111120" stroke="rgba(212,168,68,0.22)" stroke-width="1"/>
+        <text x="430" y="66" font-family="Inter,sans-serif" font-size="8" fill="rgba(212,168,68,0.6)" text-anchor="middle" font-weight="700">NOW CALLING</text>
+        <text x="430" y="87" font-family="Inter,sans-serif" font-size="24" fill="#d4a844" text-anchor="middle" font-weight="800">12</text>
+        <!-- 5 chairs -->
+        <g transform="translate(28,156)"><rect width="44" height="40" rx="4" fill="#16161f" stroke="rgba(255,255,255,0.07)" stroke-width="1"/><rect x="-5" y="32" width="54" height="7" rx="3" fill="#1c1c28"/></g>
+        <g transform="translate(84,156)"><rect width="44" height="40" rx="4" fill="#16161f" stroke="rgba(255,255,255,0.07)" stroke-width="1"/><rect x="-5" y="32" width="54" height="7" rx="3" fill="#1c1c28"/></g>
+        <g transform="translate(140,156)"><rect width="44" height="40" rx="4" fill="#16161f" stroke="rgba(255,255,255,0.07)" stroke-width="1"/><rect x="-5" y="32" width="54" height="7" rx="3" fill="#1c1c28"/></g>
+        <g transform="translate(196,156)"><rect width="44" height="40" rx="4" fill="#16161f" stroke="rgba(255,255,255,0.07)" stroke-width="1"/><rect x="-5" y="32" width="54" height="7" rx="3" fill="#1c1c28"/></g>
+        <g transform="translate(252,156)"><rect width="44" height="40" rx="4" fill="#16161f" stroke="rgba(255,255,255,0.07)" stroke-width="1"/><rect x="-5" y="32" width="54" height="7" rx="3" fill="#1c1c28"/></g>
+        <!-- Patients -->
+        <circle cx="50"  cy="145" r="12" fill="#c49070"/><rect x="39"  y="156" width="22" height="20" rx="4" fill="#1e3a5f"/>
+        <rect x="58" y="162" width="6" height="10" rx="2" fill="#1a1a2e"/><rect x="59" y="163" width="4" height="8" rx="1" fill="#2244bb" opacity=".5"/>
+        <circle cx="106" cy="145" r="12" fill="#b87c50"/><rect x="95"  y="156" width="22" height="20" rx="4" fill="#3d1f1f"/>
+        <circle cx="162" cy="145" r="12" fill="#d4a07a"/><rect x="151" y="156" width="22" height="20" rx="4" fill="#1f3d1f"/>
+        <circle cx="218" cy="145" r="12" fill="#a06840"/><rect x="207" y="156" width="22" height="20" rx="4" fill="#1f1f3d"/>
+        <circle cx="274" cy="145" r="12" fill="#c48050"/><rect x="263" y="156" width="22" height="20" rx="4" fill="#2a1e3a"/>
+        <!-- Queue badge -->
+        <rect x="28" y="124" width="106" height="17" rx="8" fill="rgba(212,168,68,0.10)" stroke="rgba(212,168,68,0.22)" stroke-width="1"/>
+        <text x="81" y="136.5" font-family="Inter,sans-serif" font-size="9" fill="#d4a844" text-anchor="middle" font-weight="700">5 patients in queue</text>
+        <!-- Reception -->
+        <rect x="358" y="128" width="130" height="78" rx="5" fill="#111120" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <rect x="353" y="120" width="140" height="13" rx="4" fill="#1c1c28"/>
+        <circle cx="423" cy="114" r="12" fill="#c4a07a"/>
+        <rect x="412" y="128" width="22" height="18" rx="4" fill="#1e3a5f"/>
+        <text x="423" y="160" font-family="Inter,sans-serif" font-size="8" fill="rgba(212,168,68,0.6)" text-anchor="middle">DR. ARORA</text>
+        <!-- Plant -->
+        <rect x="490" y="178" width="13" height="30" rx="2" fill="#0e1a0e"/>
+        <ellipse cx="496" cy="176" rx="13" ry="16" fill="#122012"/>
+      </svg>
+
+      <div class="funnel-row">
+        <div class="f-stat"><div class="f-stat-n" style="color:var(--gold);">47</div><div class="f-stat-l">Leads / Week</div></div>
+        <div class="f-stat"><div class="f-stat-n" style="color:var(--green);">31</div><div class="f-stat-l">Auto-replied &lt;1 min</div></div>
+        <div class="f-stat"><div class="f-stat-n" style="color:var(--blue);">18</div><div class="f-stat-l">Consultations</div></div>
+        <div class="f-stat"><div class="f-stat-n" style="color:var(--green);">7</div><div class="f-stat-l">Surgeries ✓</div></div>
+      </div>
+    </div>
+
+    <!-- WA + FUNNEL STACK -->
+    <div style="display:flex; flex-direction:column; gap:14px;" class="reveal-right">
+
+      <!-- WhatsApp chat mock -->
+      <div class="window-card">
+        <div class="window-bar">
+          <div class="wb-dot" style="background:#f87171;"></div>
+          <div class="wb-dot" style="background:#fbbf24; margin-left:4px;"></div>
+          <div class="wb-dot" style="background:#34d068; margin-left:4px;"></div>
+          <span class="window-title">WHATSAPP AUTOMATION</span>
+          <div style="margin-left:auto; font-size:10px; font-weight:700; color:var(--green);">● Live</div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-sender">Lead: Rahul Sharma · Mumbai</div>
+          <div class="wa-bubble wa-in">Hi, saw your ad for hair transplant. What's the cost?</div>
+          <div class="wa-time">2:34 PM</div>
+          <div class="wa-auto">⚡ Auto-reply in 0.3 sec</div>
+          <div class="wa-bubble wa-out">Hi Rahul! 👋 To give you an exact quote — roughly how many grafts? We offer FUE from ₹35/graft. Want a free consultation?</div>
+          <div class="wa-time" style="text-align:right;">2:34 PM ✓✓</div>
+          <div class="wa-bubble wa-in">Around 2000 grafts. Yes, free consult sounds good!</div>
+          <div class="wa-auto">📅 Booking link auto-sent</div>
+          <div class="wa-bubble wa-out">Booked! ✅ Dr. Arora — Thu 3 PM. See you then 🙏</div>
+        </div>
+      </div>
+
+      <!-- Funnel Dashboard -->
+      <div class="window-card">
+        <div class="window-bar">
+          <div class="wb-dot" style="background:#f87171;"></div>
+          <div class="wb-dot" style="background:#fbbf24; margin-left:4px;"></div>
+          <div class="wb-dot" style="background:#34d068; margin-left:4px;"></div>
+          <span class="window-title">FUNNEL DASHBOARD · THIS MONTH</span>
+        </div>
+        <div class="bar-section">
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-label">Ad Clicks</span><span class="bar-val">2,840</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(212,168,68,0.5);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-label">Form Leads</span><span class="bar-val">186</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:70%; background:rgba(110,168,254,0.55);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-label">Consultations Shown Up</span><span class="bar-val">74</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:44%; background:rgba(167,139,250,0.55);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-label">Surgeries Booked 💰</span><span class="bar-val" style="color:var(--green);">29</span></div>
+            <div class="bar-track"><div class="bar-fill fill-green" style="width:27%;"></div></div>
+          </div>
+          <div class="revenue-box">
+            <div>
+              <div style="font-size:11px; color:var(--grey3);">Confirmed Revenue</div>
+              <div class="rev-num">₹8,70,000</div>
+            </div>
+            <div class="rev-badge">This Month ↑</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="svc-section">
+  <div style="max-width:1200px; margin:auto;">
+    <div class="reveal" style="max-width:500px;">
+      <div class="label">What We Build</div>
+      <h2>Complete Patient<br>Acquisition System</h2>
+      <p style="margin-top:10px;">Every component built and connected — no patching together separate agencies.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc-card"><div class="svc-line"></div><h3>Meta Ads Growth Engine</h3><p>Surgery-intent campaigns built around patient psychology — not vanity click metrics.</p></div>
+      <div class="svc-card"><div class="svc-line"></div><h3>Consultation Funnels</h3><p>Pre-qualification pages that filter out time-wasters before they reach your team.</p></div>
+      <div class="svc-card"><div class="svc-line"></div><h3>WhatsApp Automation</h3><p>Instant reply, qualification, and booking confirmation — no lead goes cold, ever.</p></div>
+      <div class="svc-card"><div class="svc-line"></div><h3>Doctor Authority Branding</h3><p>Scripts, hooks, and ad angles that build trust in the first 3 seconds.</p></div>
+      <div class="svc-card"><div class="svc-line"></div><h3>Retargeting Engine</h3><p>Bring back the 70% who were interested but didn't convert the first time.</p></div>
+      <div class="svc-card"><div class="svc-line"></div><h3>Full Revenue Tracking</h3><p>Know your exact cost per consultation and cost per surgery — not just CPL.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON ── -->
+<section class="cmp-section">
+  <div style="max-width:1200px; margin:auto;">
+    <div class="reveal" style="max-width:500px;">
+      <div class="label">The Honest Difference</div>
+      <h2>Scalebound vs<br>A Generic Agency</h2>
+    </div>
+    <div class="cmp-table-wrap reveal">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th style="width:46%;">What Actually Matters</th>
+            <th>Generic Agency</th>
+            <th class="hl">Scalebound Media ✦</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Runs Ads</td><td class="t-yes">✓</td><td class="hl t-yes">✓</td></tr>
+          <tr><td>Understands Hair Transplant Patient Psychology</td><td class="t-no">✕</td><td class="hl t-yes">✓</td></tr>
+          <tr><td>Filters &amp; Qualifies Leads Before Your Team</td><td class="t-no">✕</td><td class="hl t-yes">✓</td></tr>
+          <tr><td>WhatsApp Follow-up Automation</td><td class="t-no">✕</td><td class="hl t-yes">✓</td></tr>
+          <tr><td>Tracks All the Way to Surgery Revenue</td><td class="t-no">✕</td><td class="hl t-yes">✓</td></tr>
+          <tr><td>Doctor Authority Creative Strategy</td><td class="t-no">✕</td><td class="hl t-yes">✓</td></tr>
+          <tr><td>Exclusive Focus on Hair Transplant Industry</td><td class="t-no">✕</td><td class="hl t-yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process-section" id="process">
+  <div style="max-width:1200px; margin:auto;">
+    <div class="reveal" style="max-width:500px;">
+      <div class="label">Our 5-Step System</div>
+      <h2>How We Build<br>Your Growth Machine</h2>
+    </div>
+    <div class="process-steps">
+      <div class="p-step reveal"><div class="p-num">1</div><div><h3>Deep Clinic Audit</h3><p>We analyse your current funnel, ad spend, consultation-to-surgery ratios, and find exactly where revenue is leaking.</p></div></div>
+      <div class="p-step reveal"><div class="p-num">2</div><div><h3>City-Level Market Research</h3><p>Demand mapping, competitor positioning, and offer differentiation so you own your local market.</p></div></div>
+      <div class="p-step reveal"><div class="p-num">3</div><div><h3>Creative &amp; Script Strategy</h3><p>Doctor-authority video hooks, trust-building scripts, and ad angles built for hair transplant buyers.</p></div></div>
+      <div class="p-step reveal"><div class="p-num">4</div><div><h3>Full Funnel Build</h3><p>Landing pages, lead forms, WhatsApp automations, CRM flows, retargeting — everything connected and tracked.</p></div></div>
+      <div class="p-step reveal"><div class="p-num">5</div><div><h3>Scale &amp; Optimise</h3><p>Weekly reporting, data-driven creative testing, and ongoing optimisation as your practice grows.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews-section">
+  <div style="max-width:1200px; margin:auto;">
+    <div class="reveal" style="max-width:500px; margin-bottom:0;">
+      <div class="label">Clinic Owners Speak</div>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-quote">"Finally an agency that understands consultations are not revenue — surgeries are. They track the entire funnel and optimise for what actually matters."</p><div class="rev-name">Dr. Rajesh Mehta</div><div class="rev-role">HairCraft Clinic · Mumbai</div><div class="rev-result">8 → 31 surgeries/month in 90 days</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-quote">"Our WhatsApp response time went from 4 hours to under a minute. Patients arrive at consultations already warm. Close rate went from 28% to 61%."</p><div class="rev-name">Dr. Priya Singh</div><div class="rev-role">Revive Hair Studio · Delhi</div><div class="rev-result">Consultation show-rate: 22% → 67%</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-quote">"They think like business owners, not media buyers. Told us which metrics not to care about and focused our whole team on surgery revenue."</p><div class="rev-name">Dr. Arun Kumar</div><div class="rev-role">Elite Hair Clinic · Bangalore</div><div class="rev-result">+₹11.2L additional revenue / month</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-section">
+  <div style="max-width:1200px; margin:auto;">
+    <div class="reveal" style="max-width:500px; margin-bottom:0;">
+      <div class="label">FAQ</div>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-inner">
+      <div class="faq-item reveal"><div class="faq-q" onclick="faqToggle(this)"><span>How quickly can we expect results?</span><span class="faq-arr">▼</span></div><div class="faq-a"><div class="faq-a-inner">Most clinics see their first qualified leads within the initial launch phase. Consultation improvements typically show within 30–45 days as the WhatsApp and funnel systems bed in and gather data.</div></div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="faqToggle(this)"><span>Do you create ad creatives and scripts?</span><span class="faq-arr">▼</span></div><div class="faq-a"><div class="faq-a-inner">Yes — fully. We handle hooks, scripts, angles, creative direction, and doctor positioning content. You won't need to write a single word of ad copy.</div></div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="faqToggle(this)"><span>Do you work with every clinic that applies?</span><span class="faq-arr">▼</span></div><div class="faq-a"><div class="faq-a-inner">No. We selectively onboard clinics we genuinely believe we can scale. If the fit isn't right, we'll tell you honestly rather than take your money.</div></div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="faqToggle(this)"><span>We already run ads. Can you improve them?</span><span class="faq-arr">▼</span></div><div class="faq-a"><div class="faq-a-inner">Absolutely. Many clients come after months of ads that generated inquiries but not surgeries. We audit, fix the funnel, and add the automation and creative layers that make the difference.</div></div></div>
+      <div class="faq-item reveal"><div class="faq-q" onclick="faqToggle(this)"><span>What is the minimum ad budget?</span><span class="faq-arr">▼</span></div><div class="faq-a"><div class="faq-a-inner">We recommend at least ₹30,000/month in ad spend to get meaningful data. Clinics investing ₹75k+ typically see the fastest and most dramatic results.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="cta-section">
+  <div class="reveal">
+    <div class="label" style="justify-content:center;">Limited Spots Available</div>
+    <h2>Ready to Fill Your<br><span class="gold-text">Waiting Room?</span></h2>
+    <p>We take on a limited number of new clinics each quarter. Apply now before your city competitor does.</p>
+    <a href="#apply" class="btn btn-primary" style="font-size:16px; padding:16px 36px;">Apply for Your Strategy Call →</a>
+    <p class="sub">No commitment · Free strategy session · Response within 24 hrs</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="logo">SCALEBOUND <span>MEDIA</span></div>
+  <p>Premium Growth Systems for Hair Transplant Clinics · India</p>
+  <p>© 2025 Scalebound Media</p>
+</footer>
+
+<script>
+/* ── Google Sheets endpoint ──
+   Replace YOUR_SCRIPT_ID with your Apps Script web app URL */
+const SHEET_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+
+let currentStep = 1;
+const fd = {};
+
+/* Step navigation */
+function goStep(n) {
+  if (n > currentStep && !validate(currentStep)) return;
+  collect(currentStep);
+  document.getElementById('fs' + currentStep).classList.remove('active');
+  document.getElementById('fs' + n).classList.add('active');
+  currentStep = n;
+  updateProgress();
+  document.querySelector('.form-box').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+/* Validation */
+function validate(step) {
+  if (step === 1) {
+    let ok = true;
+    ['f_studio','f_city','f_name'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.classList.add('err');
+        setTimeout(() => el.classList.remove('err'), 2200);
+        ok = false;
+      }
+    });
+    return ok;
+  }
+  if (step === 4) {
+    let ok = true;
+    ['f_phone','f_email'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.classList.add('err');
+        setTimeout(() => el.classList.remove('err'), 2200);
+        ok = false;
+      }
+    });
+    return ok;
+  }
+  return true;
+}
+
+/* Collect data */
+function collect(step) {
+  if (step === 1) {
+    fd.studio = document.getElementById('f_studio').value;
+    fd.city   = document.getElementById('f_city').value;
+    fd.name   = document.getElementById('f_name').value;
+  }
+  if (step === 3) fd.challenge = document.getElementById('f_chal').value;
+  if (step === 4) {
+    fd.phone = document.getElementById('f_phone').value;
+    fd.email = document.getElementById('f_email').value;
+  }
+}
+
+/* Radio chip selection */
+function pick(el, key, val) {
+  el.closest('.chip-grid').querySelectorAll('.chip').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  fd[key] = val;
+}
+
+/* Progress bar + dots */
+function updateProgress() {
+  document.getElementById('pf').style.width = (currentStep / 4 * 100) + '%';
+  for (let i = 1; i <= 4; i++) {
+    const d = document.getElementById('sd' + i);
+    d.classList.remove('active','done');
+    if (i === currentStep) d.classList.add('active');
+    else if (i < currentStep) d.classList.add('done');
+  }
+}
+
+/* Auto-advance step 1 */
+['f_studio','f_city','f_name'].forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    const allFilled = ['f_studio','f_city','f_name']
+      .every(fid => document.getElementById(fid).value.trim().length >= 2);
+    if (allFilled && currentStep === 1) {
+      document.getElementById('autoHint').style.color = 'var(--green)';
+      setTimeout(() => { if (currentStep === 1) goStep(2); }, 650);
+    }
+  });
+});
+
+/* Live validation feedback */
+['f_studio','f_city','f_name','f_phone','f_email'].forEach(id => {
+  document.getElementById(id).addEventListener('blur', () => {
+    const el = document.getElementById(id);
+    if (el.value.trim().length > 1) { el.classList.remove('err'); el.classList.add('good'); }
+  });
+});
+
+/* Submit to Google Sheets */
+async function submitForm() {
+  collect(4);
+  if (!validate(4)) return;
+  const btn = document.getElementById('sbtn');
+  document.getElementById('sbtn-txt').textContent = '⏳ Submitting…';
+  btn.disabled = true;
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ timestamp: new Date().toISOString(), ...fd })
+    });
+  } catch(e) { /* no-cors resolves silently */ }
+  document.getElementById('fs4').classList.remove('active');
+  document.getElementById('f-success').style.display = 'block';
+  document.getElementById('sname').textContent = fd.name || '';
+  document.getElementById('pf').style.width = '100%';
+  ['sd1','sd2','sd3','sd4'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+    document.getElementById(id).classList.add('done');
+  });
+}
+
+/* FAQ toggle */
+function faqToggle(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* Scroll reveal */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.09 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+/* Stagger grid children */
+document.querySelectorAll('.svc-grid, .rev-grid').forEach(grid => {
+  [...grid.children].forEach((c, i) => { c.style.transitionDelay = (i * 65) + 'ms'; });
+});
+</script>
+</body>
+</html>
